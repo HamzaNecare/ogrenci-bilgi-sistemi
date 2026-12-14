@@ -1,0 +1,407 @@
+﻿/* Sitenin ortak stilleri. Renk ve ölçüler burada değişir, sayfalara ayrı stil yazılmaz. */
+
+:root {
+    --lacivert: #2c3e50;
+    --lacivert-koyu: #1a252f;
+    --mavi: #2471a3;
+    --mavi-koyu: #1b5a85;
+    --kirmizi: #c0392b;
+    --kirmizi-koyu: #992d22;
+    --cizgi: #d5dbe1;
+    --kutu-cizgi: #8795a1;
+    --zemin: #f4f6f9;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--lacivert);
+    background-color: var(--zemin);
+}
+
+a {
+    color: var(--mavi);
+}
+
+:focus-visible {
+    outline: 3px solid #7fb3d5;
+    outline-offset: 1px;
+}
+
+/* Üst menü */
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    min-height: 68px;
+    padding: 10px 20px;
+    color: #fff;
+    background-color: var(--lacivert);
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.navbar .logo img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.navbar .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.navbar a {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 4px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.navbar a:hover, .navbar a.active {
+    background-color: var(--lacivert-koyu);
+}
+
+.navbar .user {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar .user span {
+    overflow-wrap: anywhere;
+}
+
+/* Sayfa kutusu ve başlıklar */
+
+.container {
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 24px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+.container-small {
+    max-width: 480px;
+}
+
+h2, h3 {
+    margin: 0 0 16px;
+    line-height: 1.25;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    padding-bottom: 6px;
+    border-bottom: 2px solid #ecf0f1;
+    font-size: 18px;
+}
+
+.section {
+    margin-top: 32px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 40px;
+    align-items: start;
+}
+
+.columns-sections {
+    row-gap: 20px;
+}
+
+/* Formlar */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input[type=text], input[type=password], select {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--kutu-cizgi);
+    border-radius: 4px;
+    font: inherit;
+    color: inherit;
+    background-color: #fff;
+}
+
+.form-inline {
+    display: flex;
+    gap: 8px;
+    max-width: 480px;
+    margin-bottom: 16px;
+}
+
+.form-inline input[type=text] {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Butonlar. asp:Button <button> değil <input> üretir, bu yüzden sınıfla seçilir. */
+
+.btn {
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid var(--mavi);
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    background-color: var(--mavi);
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--mavi-koyu);
+    background-color: var(--mavi-koyu);
+}
+
+.btn-danger {
+    border-color: var(--kirmizi);
+    background-color: var(--kirmizi);
+}
+
+.btn-danger:hover {
+    border-color: var(--kirmizi-koyu);
+    background-color: var(--kirmizi-koyu);
+}
+
+.btn-small {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* Tablolar */
+
+.grid {
+    overflow-x: auto;
+}
+
+.grid table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grid th, .grid td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cizgi);
+    text-align: left;
+}
+
+.grid th {
+    color: #fff;
+    background-color: var(--mavi);
+    white-space: nowrap;
+}
+
+.grid tr:nth-child(even) > td {
+    background-color: #f9fafc;
+}
+
+.grid tr:hover > td {
+    background-color: #eef3f7;
+}
+
+/* İşlem butonlarının sütunu içeriği kadar yer kaplar. */
+.grid .action {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.grid .action + .action {
+    padding-left: 0;
+}
+
+.grid .grade {
+    display: flex;
+    gap: 8px;
+}
+
+.grid .grade input[type=text] {
+    width: 80px;
+    height: 32px;
+}
+
+.grid tr.pager > td, .grid .pager td {
+    padding: 12px 4px 0 0;
+    border: 0;
+    background: none;
+}
+
+.grid .pager table {
+    width: auto;
+}
+
+.grid .pager a, .grid .pager span {
+    display: block;
+    min-width: 34px;
+    padding: 5px 10px;
+    border: 1px solid var(--cizgi);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.grid .pager a:hover {
+    background-color: #eef3f7;
+}
+
+.grid .pager span {
+    border-color: var(--mavi);
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--mavi);
+}
+
+/* Mesajlar. Sayfa aşağı kaydırılmış olsa da üstte görünür. */
+
+.message {
+    position: sticky;
+    top: 12px;
+    z-index: 1;
+    display: block;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    border: 1px solid #a9cce3;
+    border-radius: 4px;
+    color: #1b4f72;
+    background-color: #ebf5fb;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message-ok {
+    border-color: #a3d9b8;
+    color: #1d6b3c;
+    background-color: #e9f7ef;
+}
+
+.message-error {
+    border-color: #e6b0aa;
+    color: #922b21;
+    background-color: #fdedec;
+}
+
+/* Giriş sayfası */
+
+.login-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(to bottom right, var(--mavi), var(--lacivert));
+}
+
+.login-page form {
+    width: 100%;
+    max-width: 380px;
+}
+
+.login-page .container {
+    width: 100%;
+    margin: 0;
+    padding: 30px;
+}
+
+.login-page img {
+    display: block;
+    width: 110px;
+    margin: 0 auto 16px;
+}
+
+.login-page h2 {
+    text-align: center;
+}
+
+/* Telefon */
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 10px 16px;
+    }
+
+    .navbar .logo, .navbar .user {
+        width: 100%;
+    }
+
+    .navbar .user {
+        justify-content: space-between;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 16px;
+    }
+
+    /* İşlem butonları dar ekranda da görünsün diye tablo sıkıştırılır. */
+    .grid th, .grid td {
+        padding: 8px 6px;
+    }
+
+    .grid .optional {
+        display: none;
+    }
+
+    .grid .btn-small {
+        padding: 0 8px;
+    }
+
+    .grid .grade {
+        gap: 4px;
+    }
+
+    .grid .grade input[type=text] {
+        width: 56px;
+        padding: 0 6px;
+    }
+}

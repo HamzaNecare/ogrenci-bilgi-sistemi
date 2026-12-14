@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Derleme çıktıları ve NuGet paketleri (Visual Studio yeniden oluşturur)
+bin/
+obj/
+packages/
+
+# Veritabanı dosyaları ve yedekleri
+*.bak
+*.mdf
+*.ldf
+
+# Bu bilgisayara özel ayarlar
+.claude/

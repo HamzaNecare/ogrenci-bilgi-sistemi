@@ -1,0 +1,42 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="OgrenciBilgiSistemi.Site" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="tr">
+<head runat="server">
+    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="~/site.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <div class="navbar">
+            <div class="logo">
+                <img src="logo.svg" alt="" />
+                Öğrenci Bilgi Sistemi
+            </div>
+
+            <asp:Panel ID="pnlOgretmenLinks" runat="server" Visible="false" CssClass="nav-links">
+                <a href="Ogretmen.aspx" class="<%= Aktif("Ogretmen.aspx") %>">Öğretmen Paneli</a>
+            </asp:Panel>
+
+            <asp:Panel ID="pnlOgrenciLinks" runat="server" Visible="false" CssClass="nav-links">
+                <a href="Ogrenci.aspx" class="<%= Aktif("Ogrenci.aspx") %>">Öğrenci Paneli</a>
+            </asp:Panel>
+
+            <asp:Panel ID="pnlYoneticiLinks" runat="server" Visible="false" CssClass="nav-links">
+                <a href="AdminPanel.aspx" class="<%= Aktif("AdminPanel.aspx", "KullaniciGuncelle.aspx") %>">Admin Paneli</a>
+                <a href="Eslestirme.aspx" class="<%= Aktif("Eslestirme.aspx") %>">Eşleştirme</a>
+            </asp:Panel>
+
+            <div class="user">
+                <asp:Label ID="lblUserName" runat="server"></asp:Label>
+                <%-- UseSubmitBehavior="false": yoksa herhangi bir kutuda Enter'a basmak oturumu kapatır. --%>
+                <asp:Button ID="btnLogout" runat="server" Text="Çıkış Yap" CssClass="btn btn-small btn-danger" UseSubmitBehavior="false" OnClick="btnCikis_Click" />
+            </div>
+        </div>
+
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </form>
+</body>
+</html>
